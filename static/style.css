@@ -1,0 +1,280 @@
+:root {
+    /* GeeksForGeeks Official Color Palette */
+    --gfg-green: #2f8d46;
+    --gfg-dark-green: #256d36;
+    --background-light: #f7f7f7;
+    --card-white: #ffffff;
+    --text-dark: #333333;
+    --text-light-gray: #555555;
+    --border-color: #e0e0e0;
+    
+    /* Functional colors */
+    --danger-color: #d9534f;
+    --highlight-color: #f0ad4e;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    display: flex;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--card-white);
+    padding: 1.5rem;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar h2 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+    color: var(--gfg-green);
+}
+
+#leaderboard .team {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0.5rem;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+#leaderboard .team:hover {
+    background-color: #f0fdf4;
+}
+
+#leaderboard .team.selected-team {
+    background-color: var(--gfg-green);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(47, 141, 70, 0.3);
+}
+
+#leaderboard .team .score {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light-gray);
+    font-weight: bold;
+}
+
+#leaderboard .team.selected-team .score {
+    color: white;
+}
+
+.team-management input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 0.5rem;
+    background-color: #fff;
+    color: var(--text-dark);
+}
+
+.team-management button {
+    width: 100%;
+    padding: 10px;
+}
+
+#current-turn-indicator {
+    margin-top: auto;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-dark);
+    font-weight: bold;
+    background: #f0f0f0;
+    border: 1px solid var(--border-color);
+}
+
+#current-turn-indicator.active {
+    background: var(--gfg-green);
+    color: white;
+    border-color: var(--gfg-dark-green);
+}
+
+#current-turn-indicator p { margin: 0; font-size: 0.8rem; }
+#current-turn-indicator h3 { margin: 0; }
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+}
+
+.main-title span {
+    color: var(--gfg-green);
+}
+
+.card-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.game-card {
+    background: var(--card-white);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid var(--border-color);
+    transition: all 0.2s ease-in-out;
+    cursor: default;
+    width: 200px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.game-card.highlight {
+    transform: scale(1.08);
+    border-color: var(--highlight-color);
+    box-shadow: 0 0 25px rgba(240, 173, 78, 0.5);
+}
+
+.game-card.selected {
+    transform: scale(1.1);
+    border-color: var(--gfg-green);
+    box-shadow: 0 0 30px rgba(47, 141, 70, 0.4);
+}
+
+button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: var(--gfg-green);
+    color: white;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    color: #888;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--gfg-dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.game-container { width: 100%; max-width: 800px; text-align: center; }
+
+#timer {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+#hot-streak-indicator {
+    text-align: center;
+    font-weight: bold;
+    color: var(--danger-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#game-controls { margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; }
+#success-btn { background-color: var(--gfg-green); }
+#fail-btn { background-color: var(--danger-color); }
+#quit-btn { background-color: #777; }
+.category-btn { background-color: var(--highlight-color) !important; }
+
+.hidden { display: none !important; }
+
+/* Styles for the task cards in-game */
+.task-card {
+    background: #fff;
+    border: 2px solid #eee;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 100%;
+    animation: popIn 0.4s ease-out;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.reveal-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    background-color: var(--highlight-color);
+}
+
+.answer-card {
+    background: #f0fdf4;
+    border: 2px solid var(--gfg-green);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    animation: popIn 0.4s ease-out;
+}
+.answer-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--gfg-dark-green);
+}
+.answer-card p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.play-options, #emoji-category-selection {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#reshuffle-btn { background-color: #f0ad4e; }
